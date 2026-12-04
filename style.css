@@ -311,10 +311,12 @@ footer nav a{color:var(--muted);font-size:.92rem}
 footer nav a:hover{color:var(--blue)}
 
 /* The record: signature components */
-.giant{
+.hero .giant{
   font-size:clamp(3.6rem,12vw,8.5rem);font-weight:800;line-height:1;
   letter-spacing:-.02em;color:var(--paper);
+  max-width:none;margin:0;
 }
+.entry-text .role,.card .role{color:var(--gold)}
 .docket{
   display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);
