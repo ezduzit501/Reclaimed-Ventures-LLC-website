@@ -1,5 +1,6 @@
 /* Hallmark v2.0.0 · Reclaimed Ventures LLC company site, v2 · theme: the project's own system (ink navy, steel blue, gold), dealt by the owner's brief · Floor applied by hand from the reference clone; no script or file from the clone was run, installed, or copied. */
 /* Critique: v1 announced the company and showed nothing, four equal cards in a row; v2 files the company as a record being reclaimed: the products are entries, the screenshots are exhibits, the prices are on the record. */
+/* Standard: James's Dec 4 reference set: full-bleed real imagery, poster-scale type, dark contrast with one signal color. The drama comes from imagery, scale, and contrast, never from gradient washes. Motion is transform and opacity only, off under prefers-reduced-motion, and every element is visible with scripting off. */
 /* Waive: sloplint not run, standing security rule (James, Dec 2, 2026); Floor applied and checked by hand. */
 /* Waive: Floor 13 (about 80 words per screen) relaxed on the four product pages; the owner's brief requires deep pages with specifics. The home page and every hero comply. */
 /* Waive: images are embedded as data URIs and og:image uses a live stand-in (sealready.online/assets/og-cover.png); the GitHub connector push path accepts text only, so the binary files are staged in assets/ for a binary-capable push. */
@@ -66,8 +67,8 @@ nav.main .btn{padding:9px 18px}
 /* Hero */
 .hero{padding:64px 0 56px;background:var(--ink)}
 .hero h1{
-  font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.12;font-weight:800;
-  max-width:820px;margin-bottom:22px;
+  font-size:clamp(2.6rem,6.5vw,4.6rem);line-height:1.08;font-weight:800;
+  max-width:900px;margin-bottom:22px;
 }
 .hero p{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:680px;margin-bottom:36px}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
@@ -75,14 +76,14 @@ nav.main .btn{padding:9px 18px}
 
 /* Page hero (interior pages) */
 .page-hero{padding:56px 0 8px}
-.page-hero h1{font-size:clamp(2rem,4.5vw,3rem);line-height:1.15;font-weight:800;max-width:820px;margin-bottom:16px}
+.page-hero h1{font-size:clamp(2.4rem,5.5vw,4rem);line-height:1.12;font-weight:800;max-width:900px;margin-bottom:16px}
 .page-hero p{font-size:1.12rem;color:var(--muted);max-width:720px}
 
 /* Sections */
 section{padding:72px 0}
 section.alt{background:var(--ink-2)}
 .section-head{max-width:720px;margin-bottom:44px}
-.section-head h2{font-size:clamp(1.7rem,3.5vw,2.3rem);font-weight:700;line-height:1.2;margin-bottom:12px}
+.section-head h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;line-height:1.15;margin-bottom:12px}
 .section-head p{color:var(--muted);font-size:1.05rem}
 
 /* Labels: body face, a step smaller, sentence case, untracked */
@@ -214,7 +215,7 @@ footer nav a:hover{color:var(--blue)}
 
 /* The record: signature components */
 .giant{
-  font-size:clamp(3.4rem,10.5vw,7.5rem);font-weight:800;line-height:1;
+  font-size:clamp(3.6rem,12vw,8.5rem);font-weight:800;line-height:1;
   letter-spacing:-.02em;color:var(--paper);
 }
 .docket{
@@ -234,10 +235,12 @@ footer nav a:hover{color:var(--blue)}
 section.alt .tab{background:var(--ink-2)}
 .tab-rule{border-top:1px solid var(--line)}
 .entry-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
   gap:44px;align-items:center;
 }
-.entry-text h2{font-size:clamp(2rem,4vw,2.9rem);font-weight:800;line-height:1.15;margin-bottom:16px}
+.entry-grid.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.entry-media img{aspect-ratio:4/3;object-fit:cover;object-position:top center}
+.entry-text h2{font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:800;line-height:1.12;margin-bottom:16px}
 .entry-text p{color:var(--muted);font-size:1.05rem;margin-bottom:16px;max-width:52ch}
 .entry-text .factline{color:var(--paper);font-weight:600}
 .entry-text .card-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}
@@ -271,12 +274,27 @@ a.ledger-row:hover{text-decoration:none;background:var(--ink-3)}
 .statement p + p{margin-top:18px}
 .statement .muted{color:var(--muted)}
 
+/* Full-bleed hero exhibit and motion */
+.bleed{
+  overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--ink-2);
+}
+.bleed img{
+  width:100%;height:52vh;min-height:320px;display:block;
+  object-fit:cover;object-position:top center;
+  transform:translateY(var(--py,0px)) scale(1.12);
+}
+html.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+html.js .rv.in{opacity:1;transform:none}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
+  html.js .rv{opacity:1;transform:none;transition:none}
+  .bleed img{transform:none}
 }
 @media (max-width:820px){
   nav.main a:not(.btn){display:none}
-  .grid,.services-grid,.contact-grid,.price-grid,.trust-list,.form-wrap .frow,.entry-grid,.record-row{grid-template-columns:minmax(0,1fr)}
+  .grid,.services-grid,.contact-grid,.price-grid,.trust-list,.form-wrap .frow,.entry-grid,.entry-grid.flip,.record-row{grid-template-columns:minmax(0,1fr)}
   .entry.flip .entry-media{order:0}
   .ledger-row{flex-direction:column;gap:4px}
   .hero{padding:56px 0 48px}

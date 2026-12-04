@@ -31,6 +31,7 @@
   "address": { "@type": "PostalAddress", "addressLocality": "Conway", "addressRegion": "AR", "addressCountry": "US" }
 }
 </script>
+<script>document.documentElement.className += ' js';</script>
 </head>
 <body>
 
@@ -60,12 +61,12 @@
 
   <section>
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head rv">
         <h2>Automation Audit</h2>
         <p>A working review of how your business handles calls, intake, and follow-up, delivered as a written plan for what to automate first and what it will save you.</p>
       </div>
       <div class="price-grid" style="grid-template-columns:1fr;max-width:480px">
-        <div class="price-card featured">
+        <div class="price-card rv featured">
           <div class="pname">Automation Audit</div>
           <div class="price">$297 <span class="per">one-time</span></div>
           <p>We map your missed calls, intake, reminders, and follow-up, then hand you a plain-language plan with fixed prices for the build. If you hire us for a package afterward, you already know exactly what it costs.</p>
@@ -77,12 +78,12 @@
 
   <section class="alt">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head rv">
         <h2>Law office automation packages</h2>
         <p>The Reclaimed Leads system, installed for your firm: missed-call text-back, intake routing, consultation reminders, and document collection, powered by Twilio.</p>
       </div>
       <div class="price-grid">
-        <div class="price-card">
+        <div class="price-card rv">
           <div class="pname">Launch</div>
           <div class="price">$750 <span class="per">+ $149/mo</span></div>
           <ul>
@@ -92,7 +93,7 @@
           </ul>
           <a class="btn btn-outline" href="https://cal.com/james-hensley-6u98pw/30min" target="_blank" rel="noopener">Book a Call</a>
         </div>
-        <div class="price-card featured">
+        <div class="price-card rv featured">
           <div class="pname">Growth</div>
           <div class="price">$1,500 <span class="per">+ $249/mo</span></div>
           <ul>
@@ -102,7 +103,7 @@
           </ul>
           <a class="btn btn-gold" href="https://cal.com/james-hensley-6u98pw/30min" target="_blank" rel="noopener">Book a Call</a>
         </div>
-        <div class="price-card">
+        <div class="price-card rv">
           <div class="pname">Full Office</div>
           <div class="price">$2,500 <span class="per">+ $399/mo</span></div>
           <ul>
@@ -119,12 +120,12 @@
 
   <section>
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head rv">
         <h2>Websites that turn visitors into customers</h2>
         <p>Modern, fast websites designed to get the phone ringing. Delivered through our Fiverr gig at these exact tiers, or direct.</p>
       </div>
       <div class="price-grid">
-        <div class="price-card">
+        <div class="price-card rv">
           <div class="pname">Landing Page</div>
           <div class="price">$500</div>
           <ul>
@@ -134,7 +135,7 @@
           </ul>
           <a class="btn btn-outline" href="https://www.fiverr.com/j_hensley501" target="_blank" rel="noopener">Order on Fiverr</a>
         </div>
-        <div class="price-card featured">
+        <div class="price-card rv featured">
           <div class="pname">Business Site</div>
           <div class="price">$900</div>
           <ul>
@@ -144,7 +145,7 @@
           </ul>
           <a class="btn btn-gold" href="https://www.fiverr.com/j_hensley501" target="_blank" rel="noopener">Order on Fiverr</a>
         </div>
-        <div class="price-card">
+        <div class="price-card rv">
           <div class="pname">Site + Systems</div>
           <div class="price">$1,500</div>
           <ul>
@@ -160,12 +161,12 @@
 
   <section class="alt">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head rv">
         <h2>B2B lead generation</h2>
         <p>Researched, verified prospect lists built from public business sources for your niche and territory, the same prospecting we run for our own company every day.</p>
       </div>
       <div class="price-grid">
-        <div class="price-card">
+        <div class="price-card rv">
           <div class="pname">Starter Lead List</div>
           <div class="price">$500</div>
           <ul>
@@ -175,7 +176,7 @@
           </ul>
           <a class="btn btn-outline" href="https://www.fiverr.com/j_hensley501" target="_blank" rel="noopener">Order on Fiverr</a>
         </div>
-        <div class="price-card featured">
+        <div class="price-card rv featured">
           <div class="pname">Lead List + Outreach Kit</div>
           <div class="price">$900</div>
           <ul>
@@ -186,7 +187,7 @@
           </ul>
           <a class="btn btn-gold" href="https://www.fiverr.com/j_hensley501" target="_blank" rel="noopener">Order on Fiverr</a>
         </div>
-        <div class="price-card">
+        <div class="price-card rv">
           <div class="pname">Full Prospecting System</div>
           <div class="price">$1,500</div>
           <ul>
@@ -219,6 +220,36 @@
   </div>
 </footer>
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }
+  var hero = document.getElementById('heroImg');
+  if (hero && !reduce) {
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        requestAnimationFrame(function () {
+          var y = Math.min(window.scrollY * 0.06, 40);
+          hero.style.setProperty('--py', y + 'px');
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+});
+</script>
 <script data-goatcounter="https://reclaimedventures.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
