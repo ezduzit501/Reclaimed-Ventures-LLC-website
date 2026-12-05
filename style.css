@@ -496,3 +496,73 @@ html.js .price-card.rv.in{transform:none}
   html.js .entry-media.rv,html.js .entry-grid.flip .entry-media.rv{transform:translateY(18px)}
   html.js .price-card.rv{transform:translateY(18px)}
 }
+
+/* Reclaimed Ventures studio identity */
+:root{
+  --ink:#102a28;--ink-0:#102a28;--ink-2:#183531;--ink-deep:#0b211f;
+  --ink-3:#29453d;--paper:#f5f1e7;--muted:#c2cec3;--blue:#e9cf9d;
+  --gold:#eeab83;--gold-hover:#fac49e;--line:rgba(215,229,211,.23);
+  --line-gold:#a88261;--header-bg:#102a28;--bg-hero:#12332e;--bg-a:#102a28;
+  --bg-b:#173530;--bg-card:#183a33;--radius:5px;--max:1320px;
+  --serif:Georgia,"Times New Roman",serif;
+}
+.wrap{padding-inline:clamp(20px,4.5vw,72px)}
+.header-in{padding-block:15px}
+.wordmark{letter-spacing:-.055em;font-weight:670;display:inline-flex;align-items:center;gap:.25em}
+.wordmark:before{content:"";width:25px;height:24px;margin-right:5px;background:var(--gold);clip-path:polygon(0 0,40% 0,58% 44%,75% 0,100% 0,59% 100%)}
+.wordmark .gold{font-size:.58em;letter-spacing:.04em;align-self:flex-start;margin-top:5px}
+nav.main a.btn-gold,.btn-gold{color:#102a28}
+.btn{border-radius:3px}
+.skip-link{position:fixed;left:1rem;top:-5rem;z-index:100;background:white;color:black;padding:.55rem}
+.skip-link:focus{top:1rem}
+[id]{scroll-margin-top:100px}
+.opening{background:#f2efe5;color:#132f29;padding:0;position:relative;overflow:hidden}
+.opening-grid{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:4%;padding-block:clamp(36px,5vw,80px)}
+.origin,.tab{font:600 .72rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+.origin span{color:#a44527;margin-inline:.25em}
+.opening h1{font:normal clamp(5rem,8.6vw,8.3rem)/.87 var(--serif);letter-spacing:-.072em;margin:clamp(25px,3vw,44px) 0 25px}
+.opening h1 em{font-weight:400;color:#984427}
+.intro{font-size:clamp(1.03rem,1.5vw,1.24rem);line-height:1.52;max-width:39ch;color:#344a40}
+.opening-actions{margin-top:28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.opening-actions .btn{background:#15362d;color:#fff;padding:15px 18px}
+.opening-actions .btn span{margin-left:14px}
+.studio-link{color:#19392f;border-bottom:1px solid #667d6c;font-weight:600;padding:8px 0}
+.sculpture{position:relative;border:1px solid #bab8a8;overflow:hidden;background:#eae7dc}
+.sculpture:after,.sculpture:before{content:"+";position:absolute;bottom:10px;left:15px;font:16px monospace;color:#78766e}
+.sculpture:after{bottom:auto;left:auto;top:10px;right:15px}
+.sculpture img{display:block;width:100%;height:auto}
+.section-head h2,.entry-text h2,.page-hero h1{font-family:var(--serif);font-weight:400;letter-spacing:-.045em}
+.section-head h2{font-size:clamp(2.7rem,5.2vw,4.7rem)}
+.entry-text h2{font-size:clamp(2.6rem,4.6vw,4.4rem)}
+.tab{border:0;padding:0 0 10px;background:none;color:var(--gold)}
+.entry{padding:48px 0 60px}
+.entry-media img{aspect-ratio:auto;display:block}
+.entry-media figcaption{font-size:.83rem}
+@media(max-width:820px){
+  .header-in{flex-wrap:wrap;gap:4px;padding-block:8px}
+  nav.main{gap:clamp(12px,3.5vw,24px);flex-wrap:wrap}
+  nav.main a:not(.btn){display:inline-flex;align-items:center;min-height:36px;font-size:.85rem}
+  nav.main .btn{font-size:.8rem;padding:8px 12px}
+  .opening-grid{gap:20px}
+}
+@media(max-width:640px){
+  header{position:relative}
+  .header-in{display:block}
+  nav.main{margin-top:4px;gap:0;justify-content:space-between}
+  nav.main .btn{font-size:.74rem;padding:7px}
+  nav.main a:not(.btn){font-size:.77rem}
+  .opening-grid{grid-template-columns:1fr;padding-block:32px 24px;gap:26px}
+  .opening h1{font-size:clamp(4.9rem,19vw,7.3rem);margin:22px 0}
+  .origin{font-size:.64rem}
+  .sculpture img{height:clamp(215px,61vw,335px);object-fit:contain}
+  .entry{padding:36px 0}
+  .entry-grid,.entry-grid.flip{gap:20px}
+  .entry-text{order:-1}
+  [id]{scroll-margin-top:16px}
+}
+
+/* Glass shard hero video layered into the studio opening; decorative, under the copy.
+   The markup carries autoplay, and a guard script pauses it under reduced motion. */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.38;pointer-events:none}
+.opening .wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion: reduce){.hero-video{display:none}}
