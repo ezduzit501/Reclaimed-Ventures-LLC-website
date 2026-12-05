@@ -236,6 +236,33 @@
     window.addEventListener('resize', onScroll, { passive: true });
     update();
   }
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (!reduce && finePointer.matches && window.innerWidth > 820) {
+    var tiltEls = document.querySelectorAll('.entry-media, .price-card');
+    tiltEls.forEach(function (el) {
+      var rafId = null;
+      el.addEventListener('pointermove', function (ev) {
+        if (el.classList.contains('rv') && !el.classList.contains('in')) { return; }
+        if (rafId) { return; }
+        var cx = ev.clientX, cy = ev.clientY;
+        rafId = requestAnimationFrame(function () {
+          rafId = null;
+          var r = el.getBoundingClientRect();
+          if (!r.width || !r.height) { return; }
+          var px = (cx - r.left) / r.width - 0.5;
+          var py = (cy - r.top) / r.height - 0.5;
+          el.style.transition = 'transform .12s ease-out';
+          el.style.transform = 'perspective(950px) rotateX(' + (-py * 7).toFixed(2) + 'deg) rotateY(' + (px * 7).toFixed(2) + 'deg)';
+        });
+      });
+      el.addEventListener('pointerleave', function () {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        el.style.transition = 'transform .45s cubic-bezier(.22,.9,.28,1)';
+        el.style.transform = '';
+        window.setTimeout(function () { el.style.transition = ''; }, 480);
+      });
+    });
+  }
   var header = document.querySelector('header');
   if (header) {
     var onHead = function () { header.classList.toggle('scrolled', window.scrollY > 8); };

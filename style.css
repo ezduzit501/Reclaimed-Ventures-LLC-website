@@ -1,6 +1,7 @@
 /* Hallmark v2.0.0 · Reclaimed Ventures LLC company site, v3 · theme: the project's own system (ink navy, steel blue, gold), dealt by the owner's brief · Floor applied by hand from the reference clone; no script or file from the clone was run, installed, or copied. */
 /* Critique: v2 filed the record but stood still, a fade on white gloves; v3 keeps the case file and makes it move: the masthead rises in pieces, black glass breaks behind the hero, exhibits assemble as they are filed, the docket runs as a ticker, and the figures count up to the true numbers. */
 /* Standard: James's Dec 4 reference set: full-bleed real imagery, poster-scale type, dark contrast with one signal color, scroll-driven motion. The drama comes from imagery, scale, contrast, and motion, never from purple-to-blue washes; the backgrounds are black tonal gradients only (charcoal depth), which the Floor allows. Motion is transform and opacity only, off under prefers-reduced-motion, and every element is visible with scripting off. */
+/* Fix round (Dec 4, 2026, from the owner's phone review): exhibits show whole at phone widths with the inner parallax off, the real Chaos City Canvas storefront art replaces the designed card, an ambient glass video loops behind the home hero (paused under reduced motion), and exhibit frames and price cards carry CSS 3D tilt, pointer driven on fine pointers and a shallow settle on scroll. */
 /* Waive: sloplint not run, standing security rule (James, Dec 2, 2026); Floor applied and checked by hand. */
 /* Waive: Floor 13 (about 80 words per screen) relaxed on the four product pages; the owner's brief requires deep pages with specifics. The home page and every hero comply. */
 /* Waive: images are embedded as data URIs and og:image uses a live stand-in (sealready.online/assets/og-cover.png); the GitHub connector push path accepts text only, so the binary files are staged in assets/ for a binary-capable push. */
@@ -95,6 +96,9 @@ nav.main .btn{padding:9px 18px}
 /* Hero */
 .hero{padding:72px 0 60px;background:var(--bg-hero);position:relative;overflow:hidden}
 .hero .wrap{position:relative;z-index:1}
+/* Ambient glass loop behind the home hero; decorative, layered under the CSS shatter.
+   The markup carries autoplay, and a guard script pauses it under reduced motion. */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.6;pointer-events:none}
 .hero h1{
   font-size:clamp(2.6rem,6.5vw,4.6rem);line-height:1.08;font-weight:800;
   max-width:900px;margin-bottom:22px;
@@ -231,7 +235,7 @@ figure.shot:hover [data-plx]{--hs:1.14}
 .profile-links{display:flex;gap:14px;flex-wrap:wrap}
 
 /* Pricing */
-.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:16px}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:16px;perspective:1100px}
 .price-card{
   background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);
   padding:28px;display:flex;flex-direction:column;gap:10px;
@@ -334,7 +338,7 @@ footer nav a:hover{color:var(--blue)}
 .tab-rule{border-top:1px solid var(--line)}
 .entry-grid{
   display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
-  gap:44px;align-items:center;
+  gap:44px;align-items:center;perspective:1200px;
 }
 .entry-grid.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
 .entry-media{overflow:hidden;border-radius:var(--radius)}
@@ -418,8 +422,8 @@ a.ledger-row:hover{text-decoration:none;background:var(--ink-3)}
 html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
 html.js .rv.in{opacity:1;transform:none}
 /* Entries assemble: the exhibit slides in from its side of the file */
-html.js .entry-media.rv{transform:translateX(-48px) scale(.97)}
-html.js .entry-grid.flip .entry-media.rv{transform:translateX(48px) scale(.97)}
+html.js .entry-media.rv{transform:translateX(-48px) scale(.97) rotateY(5deg) rotateX(2deg)}
+html.js .entry-grid.flip .entry-media.rv{transform:translateX(48px) scale(.97) rotateY(-5deg) rotateX(2deg)}
 html.js .entry-media.rv.in{transform:none}
 /* The stamp slams on once its exhibit has landed */
 html.js .exhibit .stamp{opacity:0;transform:rotate(-24deg) scale(2.1);transition:opacity .3s ease .45s,transform .38s cubic-bezier(.2,1.4,.4,1) .45s}
@@ -438,6 +442,9 @@ html.js .ledger.rv .ledger-row:nth-child(4),html.js .ledger.rv .record-row:nth-c
 html.js [data-stagger] > .rv:nth-child(2){transition-delay:.13s}
 html.js [data-stagger] > .rv:nth-child(3){transition-delay:.26s}
 html.js [data-stagger] > .rv:nth-child(4){transition-delay:.39s}
+/* Price cards settle out of a shallow 3D tilt as they assemble */
+html.js .price-card.rv{transform:translateY(26px) rotateX(5deg)}
+html.js .price-card.rv.in{transform:none}
 
 /* Checker sequence (SealReady) */
 .seq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
@@ -475,4 +482,17 @@ html.js [data-stagger] > .rv:nth-child(4){transition-delay:.39s}
   .hero{padding:56px 0 48px}
   section{padding:56px 0}
   .shatter-echo{width:100%}
+}
+
+/* Phone widths (the owner's Dec 4, 2026 screenshots): exhibits show whole and
+   are never cropped by the frame, the inner-image parallax and the 3D settle
+   are off, and the Sealed stamp sits fully inside its frame. */
+@media (max-width:640px){
+  .entry-media img{aspect-ratio:auto;object-fit:initial}
+  .card .shot{aspect-ratio:auto;object-fit:initial}
+  .bleed img{height:auto;min-height:0;object-fit:initial;transform:none}
+  figure.shot [data-plx],.entry-media [data-plx]{transform:none}
+  .stamp{top:10px;right:10px;font-size:.9rem;padding:4px 11px}
+  html.js .entry-media.rv,html.js .entry-grid.flip .entry-media.rv{transform:translateY(18px)}
+  html.js .price-card.rv{transform:translateY(18px)}
 }
