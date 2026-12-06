@@ -581,3 +581,6 @@ figure.shot [data-plx],.entry-media [data-plx]{transform:none}
 .transcript{margin-top:14px;color:var(--muted);max-width:75ch}
 .transcript summary{cursor:pointer;color:var(--gold);font-weight:600}
 .transcript p{margin:.7em 0}
+.fineprint{margin-top:18px;color:var(--muted);font-size:.86rem;max-width:80ch}
+#automation{padding-bottom:0}
+#automation + section{padding-top:8px}

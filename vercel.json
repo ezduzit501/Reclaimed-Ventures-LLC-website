@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/chaos-city-canvas.html", "destination": "/", "permanent": true }
+  ]
+}

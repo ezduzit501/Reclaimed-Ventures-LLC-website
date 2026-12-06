@@ -4,4 +4,4 @@ Single-page static site for Reclaimed Ventures LLC (Conway, Arkansas, founded Ma
 
 Plain HTML/CSS, no build step. Deployed on Vercel at https://reclaimed-ventures.vercel.app (project: reclaimed-ventures).
 
-Products: On Paper, SealReady, Reclaimed Leads, Chaos City Canvas.
+Lead product: SealReady. Also: On Paper, Reclaimed Leads. Studio services: website design, e-commerce store design, small business automation.
