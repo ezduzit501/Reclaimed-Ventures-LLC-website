@@ -566,3 +566,18 @@ nav.main a.btn-gold,.btn-gold{color:#102a28}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.38;pointer-events:none}
 .opening .wrap{position:relative;z-index:1}
 @media (prefers-reduced-motion: reduce){.hero-video{display:none}}
+
+/* Product screenshots show whole at every width (Dec 6 review): the zoom and
+   parallax inside the frame cut off the left edge and top bar of each
+   screenshot and pushed the image over its caption on desktop. The 3D tilt
+   on hover stays. */
+figure.shot [data-plx],.entry-media [data-plx]{transform:none}
+.entry-media img{width:100%;height:auto}
+.entry-media figcaption{margin-top:10px}
+
+/* 60-second explainer on the home page */
+.explainer{margin:0}
+.explainer video{display:block;width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);background:#0b211f}
+.transcript{margin-top:14px;color:var(--muted);max-width:75ch}
+.transcript summary{cursor:pointer;color:var(--gold);font-weight:600}
+.transcript p{margin:.7em 0}

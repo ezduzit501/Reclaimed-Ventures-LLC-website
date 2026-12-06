@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ezduzit501.github.io/Reclaimed-Ventures-LLC-website/sitemap.xml
+Sitemap: https://reclaimed-ventures.vercel.app/sitemap.xml
