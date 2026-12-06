@@ -576,7 +576,7 @@ figure.shot [data-plx],.entry-media [data-plx]{transform:none}
 .entry-media figcaption{margin-top:10px}
 
 /* 60-second explainer on the home page */
-.explainer{margin:0}
+.explainer{margin:0 auto;max-width:980px}
 .explainer video{display:block;width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);background:#0b211f}
 .transcript{margin-top:14px;color:var(--muted);max-width:75ch}
 .transcript summary{cursor:pointer;color:var(--gold);font-weight:600}
